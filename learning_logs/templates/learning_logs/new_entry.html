@@ -1,5 +1,4 @@
 {% extends "learning_logs/base.html" %}
-{% load bootstrap4 %}
 
 {% block content %}
 <div class="row justify-content-center">
@@ -20,7 +19,6 @@
       <div class="card-body">
         <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
           {% csrf_token %}
-          {% bootstrap_form form %}
           {% buttons %}
             <button type="submit" class="btn btn-primary">Add entry</button>
             <a href="{% url 'learning_logs:topic' topic.id %}" class="btn btn-outline-secondary">Cancel</a>

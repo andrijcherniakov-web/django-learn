@@ -37,9 +37,6 @@ INSTALLED_APPS = [
     'learning_logs',
     'users',
 
-    # Libs 
-    'bootstrap4',
-
     # уставні застосунки django
     'django.contrib.admin',
     'django.contrib.auth',
