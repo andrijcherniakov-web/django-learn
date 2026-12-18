@@ -1,24 +1,147 @@
-<p> Leanning Log </p>
-<div class="jumbotron">
-  <h1 class="display-4">Hello, world!</h1>
-  <p class="lead">This is a simple hero unit, a simple jumbotron-style component for calling extra attention to featured content or information.</p>
-  <hr class="my-4">
-  <p>It uses utility classes for typography and spacing to space content out within the larger container.</p>
-  <a class="btn btn-primary btn-lg" href="#" role="button">Learn more</a>
-</div>
-{% extends "learning_logs/base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>★ Мій життєвий блог ★</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'learning_logs/css/styles.css' %}">
+</head>
+<body>
+<div class="page">
 
-{% block page_header %}
-  <div class="jumbotron">
-    <h1 class="display-3">track your learning</h1>
-      <p class="lead">
-        Make your own Learning Log, and keep a list of the topics 
-        you're learning about. Whenever you learn something new, 
-        make an entry summarizing what you've learned.
-      </p>
-      
-      <a class="btn btn-primary btn-lg" href="{% url 'users:register' %}"
-        role="button">Register &raquo;</a>
+  <!-- Шапка -->
+  <div class="win">
+    <div class="win-bar">
+      <span>✦ my_life_blog.exe</span>
+      <span class="win-btns"><span>_</span><span>□</span><span>×</span></span>
+    </div>
+    <div class="win-body">
+      <a href="index.html" class="logo">Мій життєвий блог</a>
+      <nav class="nav">
+        <a href="index.html">★ Головна</a>
+        <a href="#posts">✿ Пости</a>
+        <a href="#about">☻ Про мене</a>
+        <a href="#contact">✉ Контакти</a>
+      </nav>
     </div>
   </div>
-{% endblock page_header %}
+
+  <div class="ticker"><span>★★★ ласкаво просимо в мій блог ★★★ нові пости щотижня ★★★ дякую, що ти тут ★★★ ласкаво просимо в мій блог ★★★ нові пости щотижня ★★★</span></div>
+
+  <!-- Hero -->
+  <div class="win">
+    <div class="win-bar pink">
+      <span>welcome.txt</span>
+      <span class="win-btns"><span>_</span><span>□</span><span>×</span></span>
+    </div>
+    <div class="win-body hero">
+      <div>
+        <h1>Привіт! Я Andrij ✧ <span class="new">NEW!</span></h1>
+        <p>Тут я пишу про життя, звички, їжу, ідеї та маленькі моменти, які роблять день кращим.</p>
+        <a class="btn btn-big" href="#posts">▶ Читати пости</a>
+      </div>
+      <div class="polaroid">
+        <img src="https://placehold.co/600x750/ffc4ec/8a5cff?text=твоє+фото" alt="Фото автора">
+        <span class="stamp">'26 12 18</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Теги -->
+  <div class="chips">
+    <a class="chip" href="#">#життя</a>
+    <a class="chip" href="#">#їжа</a>
+    <a class="chip" href="#">#подорожі</a>
+    <a class="chip" href="#">#думки</a>
+  </div>
+
+  <!-- Пости -->
+  <section id="posts">
+    <h2 class="title">★ Останні пости</h2>
+    <div class="grid">
+
+      <article class="win card">
+        <div class="win-bar lime">
+          <span>життя.jpg</span>
+          <span class="win-btns"><span>_</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="win-body">
+          <a href="post.html" class="cover">
+            <img src="https://placehold.co/600x450/c9ecff/8a5cff?text=пост+1" alt="Мій ранок у грудні" loading="lazy">
+            <span class="stamp">'26 12 15</span>
+          </a>
+          <h3><a href="post.html">Мій ранок у грудні</a></h3>
+          <p class="excerpt">Кава, тиша й кілька справ, які я роблю щодня. Розповідаю, як будую свій ранок і чому це працює.</p>
+          <a class="btn" href="post.html">Читати →</a>
+        </div>
+      </article>
+
+      <article class="win card">
+        <div class="win-bar pink">
+          <span>їжа.jpg</span>
+          <span class="win-btns"><span>_</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="win-body">
+          <a href="post.html" class="cover">
+            <img src="https://placehold.co/600x450/ffc4ec/8a5cff?text=пост+2" alt="Простий рецепт на вечір" loading="lazy">
+            <span class="stamp">'26 12 10</span>
+          </a>
+          <h3><a href="post.html">Простий рецепт на вечір</a></h3>
+          <p class="excerpt">Нічого складного: кілька інгредієнтів і 20 хвилин. Ділюся тим, що став улюбленим вдома.</p>
+          <a class="btn" href="post.html">Читати →</a>
+        </div>
+      </article>
+
+      <article class="win card">
+        <div class="win-bar">
+          <span>думки.jpg</span>
+          <span class="win-btns"><span>_</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="win-body">
+          <a href="post.html" class="cover">
+            <img src="https://placehold.co/600x450/e6ffb0/8a5cff?text=пост+3" alt="Чому я вирішив вести блог" loading="lazy">
+            <span class="stamp">'26 12 05</span>
+          </a>
+          <h3><a href="post.html">Чому я вирішив вести блог</a></h3>
+          <p class="excerpt">Невелика історія про те, навіщо мені це все і про що тут буде далі.</p>
+          <a class="btn" href="post.html">Читати →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Про мене -->
+  <div class="win" id="about" style="margin-top:22px">
+    <div class="win-bar lime">
+      <span>about_me.doc</span>
+      <span class="win-btns"><span>_</span><span>□</span><span>×</span></span>
+    </div>
+    <div class="win-body">
+      <h2 class="title" style="font-size:1.5rem">☻ Про мене</h2>
+      <p>Коротко про себе: чим займаюся, що люблю і про що буде цей блог.</p>
+    </div>
+  </div>
+
+  <div class="construction"><span>⚠ сайт у розробці, скоро буде більше ⚠</span></div>
+
+  <!-- Низ -->
+  <footer id="contact">
+    <div class="badges">
+      <div class="badge">BEST VIEWED</div>
+      <div class="badge">Y2K 4EVER</div>
+      <div class="badge">MADE W/ ♥</div>
+      <div class="badge">NO AI ART</div>
+    </div>
+    <p>Ти відвідувач №</p>
+    <div class="counter">000001</div>
+    <p>© 2026 Мій життєвий блог</p>
+  </footer>
+
+</div>
+</body>
+</html>
